@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Prototype Perangkat Login MyUMM</title>
+  <meta name="description" content="Wireframe interaktif halaman Perangkat Login MyUMM — Worksheet 12 Rekayasa Interaksi.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <aside class="panel" aria-label="Panduan prototype">
+    <div>
+      <div class="eyebrow">Worksheet 12 · Rekayasa Interaksi</div>
+      <h1>Prototype Perangkat Login MyUMM</h1>
+    </div>
+    <p class="lead">Wireframe interaktif untuk halaman Perangkat Login. Ketuk elemen di layar HP untuk berpindah halaman.</p>
+    <div class="task">
+      <h2>Skenario tugas</h2>
+      <p>Anda pernah login MyUMM di HP teman (iPhone (7)). Keluarkan akun Anda dari HP tersebut, lalu pastikan HP itu tidak lagi dapat membuka akun Anda.</p>
+    </div>
+    <div class="box">
+      <h2 class="eyebrow" style="margin:0">Alur utama</h2>
+      <ol class="steps" id="steps"></ol>
+    </div>
+    <div class="box">
+      <label class="ctl" for="hotToggle"><input type="checkbox" id="hotToggle"> Tampilkan area yang bisa diketuk</label>
+      <label class="ctl" for="annoToggle"><input type="checkbox" id="annoToggle"> Tampilkan nomor komponen</label>
+      <label class="ctl" for="failToggle"><input type="checkbox" id="failToggle"> Simulasikan proses gagal (koneksi terputus)</label>
+      <div><button class="btn" id="resetBtn" type="button">Ulangi dari awal</button></div>
+    </div>
+    <div class="box">
+      <h2 class="eyebrow" style="margin:0">Lompat ke layar</h2>
+      <div class="jump" id="jump"></div>
+    </div>
+    <p class="note">Prototype konsep untuk tugas mata kuliah, bukan aplikasi resmi MyUMM. Nama perangkat dan tanggal adalah data contoh. Tindakan keluar tidak menghubungi sistem apa pun.</p>
+  </aside>
+  <main class="stage">
+    <div class="phone" id="phone"></div>
+    <p class="caption" id="cap"></p>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
