@@ -130,3 +130,8 @@ h1 { font-size: 28px; line-height: 1.15; margin: 4px 0 0; text-wrap: balance; le
 .anno .link[data-n]::after, .anno .help[data-n]::after, .anno .dlg h4[data-n]::after, .anno .dlg p[data-n]::after { left: auto; right: -6px }
 .anno .dlg p[data-n]::after, .anno .dlg h4[data-n]::after { top: -18px }
 @media (prefers-reduced-motion: no-preference) { .scr { animation: in .18s ease-out } @keyframes in { from { opacity: .4 } to { opacity: 1 } } }
+
+/* v2 (Worksheet 14) */
+.help-btn { width: 100%; font-size: 13.5px; padding: 9px 12px; justify-content: center; color: var(--wf-info); border-color: #B9C8DF; background: var(--wf-info-soft) }
+.err-title { color: var(--wf-danger) }
+.dlg .two .b { white-space: normal; line-height: 1.25 }

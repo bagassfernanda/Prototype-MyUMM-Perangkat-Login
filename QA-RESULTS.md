@@ -1,6 +1,6 @@
 # Hasil pengujian prototype MyUMM — Perangkat Login
 
-Diuji otomatis dengan Playwright (Chromium) pada 9 Desember 2026 menggunakan `node tests/smoke.js`. Skenario mengikuti interaksi a–n pada Bagian 6.3 dokumen Worksheet 12.
+Diuji otomatis dengan Playwright (Chromium) pada 19 Desember 2026 menggunakan `node tests/smoke.js`. Skenario mengikuti interaksi a–n pada Bagian 6.3 dokumen Worksheet 12.
 
 | Skenario | Hasil |
 |---|---|

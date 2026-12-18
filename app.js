@@ -2,7 +2,7 @@
    Satu file, tanpa dependency. Data perangkat hanya contoh dan tidak dikirim ke mana pun. */
 
 const START = () => ({
-  screen: "home", dev: null, dlg: "idle", snack: false, toast: "", scope: "this",
+  screen: "home", dev: null, dlg: "idle", snack: false, toast: "", scope: "this", helpFrom: "perangkat",
   active: [
     { id: "s21", name: "Galaxy S21 FE", type: "Android", first: "27 Agu 2026, 16.18", last: "Aktif sekarang", current: true },
     { id: "ip7", name: "iPhone (7)", type: "iOS (iPhone)", first: "20 Sep 2026, 08.15", last: "23 Sep 2026, 11.49" }
@@ -16,7 +16,7 @@ const START = () => ({
 let S = START();
 const hot = { on: false }, fail = { on: false }, anno = { on: false };
 
-// Kode layar W1–W10 mengikuti Bagian 4 dokumen Worksheet 12.
+// Kode layar W1–W10 mengikuti Bagian 4 dokumen Worksheet 12; perubahan v2 dari Worksheet 14.
 const SCREENS = [
   ["home", "W1 Home"], ["akun", "W2 Akun Saya"], ["perangkat", "W3 Perangkat Login"], ["rincian", "W4 Rincian Perangkat"],
   ["dialog", "W5 Konfirmasi"], ["hasil", "W6 Hasil berhasil"], ["gagal", "W7 Proses gagal"], ["bantuan", "W8 Bantuan"],
@@ -59,6 +59,7 @@ function vAkun() { // W2
       <div style="flex:1;display:grid;gap:6px"><div class="ph" style="width:75%"></div><div class="ph" style="width:50%"></div></div></div>
     <button class="menu dim" type="button" data-out="1"><span><b style="font-weight:500">Menu akun lainnya</b></span><span class="chev">›</span></button>
     <button class="menu" type="button" data-go="perangkat" data-n="2"><span><b>Perangkat Login</b><span class="pill ok" style="margin-top:6px">${n} perangkat aktif</span></span><span class="chev">›</span></button>
+    <button class="menu" type="button" data-go="bantuan" data-n="5"><span><b>Bantuan Keamanan Akun</b><small>Arti status perangkat dan cara mengeluarkan akun</small></span><span class="chev">›</span></button>
     <button class="menu danger" type="button" data-go="keluar" data-n="3"><span><b>Keluar</b></span><span class="chev">›</span></button>
   </div>${nav("Akun Saya", 4)}`;
 }
@@ -70,7 +71,7 @@ function vPerangkat(mode) { // W3 (dan W6 bila mode === "hasil")
     ${S.active.map((d) => devRow(d, H ? null : (d.current ? 4 : 5))).join("")}
     <div class="sec" ${H ? "" : 'data-n="6"'}>Riwayat login</div>
     ${S.history.map((d) => devRow(d, H && d.just ? 2 : null, { hl: d.just && H })).join("")}
-    <button class="link" type="button" data-go="bantuan" ${H ? "" : 'data-n="7"'} style="margin-top:4px">Tidak mengenali perangkat? Lihat bantuan ›</button>
+    <button class="b help-btn" type="button" data-go="bantuan" ${H ? "" : 'data-n="7"'} style="margin-top:4px">Tidak mengenali perangkat? Lihat bantuan</button>
   </div>${S.snack ? `<div class="snack" data-n="3" role="status">✓ iPhone (7) sudah dikeluarkan dari akun Anda</div>` : ""}`;
 }
 function devDetail(d, extra) {
@@ -100,16 +101,18 @@ function vDialog() { // W5 (dan W7 bila S.dlg === "error")
   const err = S.dlg === "error";
   const loading = S.dlg === "loading";
   return `<div class="noanno" style="display:contents">${vRincian()}</div><div class="ovl"><div class="dlg" role="dialog" aria-modal="true" aria-label="${err ? "Proses gagal" : "Konfirmasi keluarkan akun"}">
-    <h4 data-n="${err ? "" : 1}">Keluarkan akun dari ${d.name}?</h4>
-    <p class="meta" data-n="${err ? "" : 2}">${d.type} · terakhir aktif ${d.last}</p>
-    ${err ? `<div class="err" data-n="1" role="alert">Gagal mengeluarkan akun. ${d.name} masih dapat membuka akun Anda. Periksa koneksi internet, lalu coba lagi.</div>`
+    ${err ? `<h4 class="err-title" data-n="4">✕ Akun belum dikeluarkan</h4>
+    <p class="meta">${d.name} · status <span class="pill ok">Masih aktif</span></p>`
+          : `<h4 data-n="1">Keluarkan akun dari ${d.name}?</h4>
+    <p class="meta" data-n="2">${d.type} · terakhir aktif ${d.last}</p>`}
+    ${err ? `<div class="err" data-n="1" role="alert">Proses gagal karena koneksi terputus. ${d.name} masih dapat membuka akun Anda. Periksa koneksi internet, lalu ketuk <b>Coba lagi</b>.</div>`
           : `<p data-n="3">Akun Anda akan keluar dari perangkat ini. Pemilik perangkat harus login ulang untuk membukanya.</p>`}
     <div class="two"><button class="b" type="button" data-act="cancel" data-n="${err ? 3 : 4}" ${loading ? "disabled" : ""}>Batal</button>
       <button class="b danger fill" type="button" data-act="confirm" data-n="${err ? 2 : 5}" ${loading ? "disabled" : ""}>${loading ? "Memproses…" : err ? "Coba lagi" : "Keluarkan"}</button></div>
   </div></div>`;
 }
 function vBantuan() { // W8
-  return `${sbar()}${hdr("Bantuan Keamanan Akun", "perangkat")}<div class="body">
+  return `${sbar()}${hdr("Bantuan Keamanan Akun", S.helpFrom)}<div class="body">
     <div class="card def" data-n="1"><b>Arti status perangkat</b>
       <div><span class="pill ok">Aktif</span><span>Perangkat masih dapat membuka akun Anda tanpa login ulang.</span></div>
       <div><span class="pill blu">Perangkat ini</span><span>HP yang sedang Anda pakai sekarang.</span></div>
@@ -125,10 +128,10 @@ function vKeluar() { // W10
   return `<div class="noanno" style="display:contents">${vAkun()}</div><div class="ovl"><div class="dlg" role="dialog" aria-modal="true" aria-label="Pilihan keluar">
     <h4>Keluar dari akun?</h4>
     <div data-n="1" style="display:grid;gap:8px">
-      <label class="radio" for="scopeThis"><input type="radio" name="scope" id="scopeThis" value="this" ${S.scope === "this" ? "checked" : ""}><span><b>Hanya perangkat ini</b><small>Perangkat lain tetap masuk</small></span></label>
-      <label class="radio" for="scopeAll"><input type="radio" name="scope" id="scopeAll" value="all" ${S.scope === "all" ? "checked" : ""}><span><b>Semua perangkat</b><small>Termasuk ${others} perangkat lain yang aktif</small></span></label></div>
+      <label class="radio" for="scopeThis"><input type="radio" name="scope" id="scopeThis" value="this" ${S.scope === "this" ? "checked" : ""}><span><b>Hanya perangkat ini</b><small>HP yang sedang Anda pegang. ${others} perangkat lain tetap masuk.</small></span></label>
+      <label class="radio" for="scopeAll"><input type="radio" name="scope" id="scopeAll" value="all" ${S.scope === "all" ? "checked" : ""}><span><b>Semua perangkat</b><small>HP ini dan ${others} perangkat lain harus login ulang.</small></span></label></div>
     <button class="link" type="button" data-go="perangkat" data-n="2">Lihat perangkat lain yang masih masuk ›</button>
-    <div class="two" data-n="3"><button class="b" type="button" data-go="akun">Batal</button><button class="b danger fill" type="button" data-sim="logout">Keluar</button></div>
+    <div class="two" data-n="3"><button class="b" type="button" data-go="akun">Batal</button><button class="b danger fill" type="button" data-sim="logout" id="logoutBtn">${S.scope === "all" ? "Keluar dari semua perangkat" : "Keluar dari perangkat ini"}</button></div>
   </div></div>`;
 }
 
@@ -147,6 +150,7 @@ function go(screen, id, silent) {
   if (screen !== "hasil") S.snack = false;
   if (screen === "rincian") S.dev = id || "ip7";
   if (screen === "dialog") S.dlg = "idle";
+  if (screen === "bantuan" && ["akun", "perangkat", "rincian"].includes(S.screen)) S.helpFrom = S.screen;
   S.screen = screen;
   // Penanda alur utama hanya bertambah lewat ketukan, bukan lewat "Lompat ke layar".
   // Membuka rincian entri riwayat (bukan iPhone (7)) tidak dihitung sebagai langkah alur.
@@ -192,7 +196,7 @@ document.addEventListener("change", (e) => {
   if (e.target.id === "hotToggle") { hot.on = e.target.checked; render(); }
   if (e.target.id === "annoToggle") { anno.on = e.target.checked; render(); }
   if (e.target.id === "failToggle") { fail.on = e.target.checked; }
-  if (e.target.name === "scope") { S.scope = e.target.value; }
+  if (e.target.name === "scope") { S.scope = e.target.value; const b = document.getElementById("logoutBtn"); if (b) b.textContent = S.scope === "all" ? "Keluar dari semua perangkat" : "Keluar dari perangkat ini"; }
 });
 $("#resetBtn").addEventListener("click", () => { S = START(); render(); });
 render();
